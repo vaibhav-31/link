@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    z-index: 2;
+    max-width: 90%;
+  }
+
+  h1 {
+    color: #e63946;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 12px 28px;
+    margin: 10px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #e63946;
+    color: white;
+  }
+
+  #no {
+    background: #ccc;
+    position: absolute;
+  }
+
+  #message {
+    display: none;
+    font-size: 32px;
+    color: white;
+    position: fixed;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    z-index: 3;
+    font-weight: bold;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Tanyaaaa 💖</h1>
+  <p>Will you be my Valentine?</p>
+  <button id="yes">Yes 💘</button>
+  <button id="no">No 🙈</button>
+</div>
+
+<div id="message">I LOVE YOU ❤️</div>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Music (plays when YES is clicked) -->
+<audio id="music">
+  <source src="https://files.catbox.moe/j6v6k6.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // Fireworks setup
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  function firework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.5;
+    const colors = ["#ff004c", "#ffdd00", "#00eaff", "#ffffff", "#ff69b4"];
+
+    for (let i = 0; i < 100; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 6 + 2;
+      let px = x;
+      let py = y;
+      const dx = Math.cos(angle) * speed;
+      const dy = Math.sin(angle) * speed;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      const interval = setInterval(() => {
+        ctx.fillStyle = color;
+        ctx.fillRect(px, py, 3, 3);
+        px += dx;
+        py += dy;
+      }, 16);
+
+      setTimeout(() => clearInterval(interval), 800);
+    }
+  }
+
+  document.getElementById("yes").onclick = () => {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("music").play();
+
+    for (let i = 0; i < 15; i++) {
+      setTimeout(firework, i * 300);
+    }
+  };
+</script>
+
+</body>
+</html>
